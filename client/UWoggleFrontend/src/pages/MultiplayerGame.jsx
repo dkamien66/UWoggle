@@ -320,6 +320,7 @@ export default function MultiplayerGame({ gameId, playerRole, onBackToHome }) {
 
         <div className="playMain">
           <div className="playBoard">
+            <div className="modalHint">{statusMsg}</div>
             {session.status === "ACTIVE" &&
             <Grid
               onCommitWord={handleCommitWord}
@@ -372,7 +373,7 @@ export default function MultiplayerGame({ gameId, playerRole, onBackToHome }) {
           </div>
         </div>
 
-        <div className="modalHint">{statusMsg}</div>
+        {/* <div className="modalHint">{statusMsg}</div> */}
 
         {session.completed && (
           <div className="hintCard" style={{ minWidth: 360 }}>

@@ -50,7 +50,7 @@
   .actionsRow{
     margin-top: -75px;
     display:grid;
-    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-columns: 1fr 1fr 1.2fr 1.2fr;
     gap: clamp(14px, 2vw, 22px);
     align-items:center;
     align-items: start;
@@ -63,14 +63,13 @@
   .topBar{ display:flex; align-items:center; justify-content:space-between; }
 
   .centerStack{
-    flex-shrink:1;
+    flex:1;
     display:flex;
     align-items:center;
     justify-content:center;
     flex-direction:column;
-    padding: 20px;
     text-align:center;
-    gap: 10px;
+    gap: 10px
   }
   .pageTitle{
     font-size: clamp(34px, 4vw, 56px);

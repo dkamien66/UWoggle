@@ -2,12 +2,14 @@ CREATE DATABASE IF NOT EXISTS uwoggle;
 USE uwoggle;
 
 CREATE TABLE IF NOT EXISTS users (
-                                     user_id               INT          AUTO_INCREMENT PRIMARY KEY,
-                                     username              VARCHAR(30)  NOT NULL UNIQUE,
+    user_id               INT          AUTO_INCREMENT PRIMARY KEY,
+    username              VARCHAR(30)  NOT NULL UNIQUE,
     email                 VARCHAR(254) NOT NULL UNIQUE,
     password_hash         VARCHAR(255) NOT NULL,
+
     high_score            INT          NOT NULL DEFAULT 0,
     number_of_games_played INT         NOT NULL DEFAULT 0,
+
     is_verified           BOOLEAN      NOT NULL DEFAULT FALSE,
     is_online             BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at            DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -37,18 +39,18 @@ CREATE INDEX idx_friend_game_invites_invitee_status
 CREATE INDEX idx_friend_game_invites_host ON friend_game_invites (host_user_id, status);
 
 CREATE TABLE IF NOT EXISTS email_verifications (
-                                                   id         INT          AUTO_INCREMENT PRIMARY KEY,
-                                                   user_id    INT          NOT NULL,
-                                                   token      VARCHAR(255) NOT NULL UNIQUE,
+    id         INT          AUTO_INCREMENT PRIMARY KEY,
+    user_id    INT          NOT NULL,
+    token      VARCHAR(255) NOT NULL UNIQUE,
     expires_at DATETIME     NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
     );
 
 CREATE TABLE IF NOT EXISTS friends (
-                                       id           INT      AUTO_INCREMENT PRIMARY KEY,
-                                       requester_id INT      NOT NULL,
-                                       addressee_id INT      NOT NULL,
-                                       status       ENUM('PENDING', 'ACCEPTED') NOT NULL DEFAULT 'PENDING',
+    id           INT      AUTO_INCREMENT PRIMARY KEY,
+    requester_id INT      NOT NULL,
+    addressee_id INT      NOT NULL,
+    status       ENUM('PENDING', 'ACCEPTED') NOT NULL DEFAULT 'PENDING',
     created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     responded_at DATETIME NULL,
 
@@ -57,22 +59,8 @@ CREATE TABLE IF NOT EXISTS friends (
     FOREIGN KEY (addressee_id) REFERENCES users(user_id) ON DELETE CASCADE
     );
 
-ALTER TABLE friends
-    ADD COLUMN user_low  INT GENERATED ALWAYS AS (LEAST(requester_id, addressee_id)) STORED,
-    ADD COLUMN user_high INT GENERATED ALWAYS AS (GREATEST(requester_id, addressee_id)) STORED,
-    ADD UNIQUE KEY uq_friend_pair (user_low, user_high);
-
 CREATE INDEX idx_friends_requester ON friends (requester_id, status);
 CREATE INDEX idx_friends_addressee ON friends (addressee_id, status);
-
-CREATE TABLE IF NOT EXISTS friend_tokens (
-                                             id         INT          AUTO_INCREMENT PRIMARY KEY,
-                                             user_id    INT          NOT NULL UNIQUE,
-                                             token      VARCHAR(10)  NOT NULL UNIQUE,
-    expires_at DATETIME     NOT NULL,
-    created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
-    );
 
 CREATE TABLE IF NOT EXISTS games (
     id                INT AUTO_INCREMENT PRIMARY KEY,
@@ -103,29 +91,6 @@ CREATE TABLE IF NOT EXISTS games (
 
 CREATE INDEX idx_games_completed ON games (completed, completed_at DESC);
 CREATE INDEX idx_games_join_code ON games (join_code);
-
-CREATE TABLE IF NOT EXISTS words_played (
-                                            id        INT          AUTO_INCREMENT PRIMARY KEY,
-                                            game_id   INT          NOT NULL,
-                                            word      VARCHAR(50)  NOT NULL,
-    points    INT          NOT NULL,
-    path      JSON         NOT NULL,
-    played_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
-    );
-
-CREATE INDEX idx_words_game_id ON words_played (game_id);
-
-CREATE TABLE IF NOT EXISTS refresh_tokens (
-                                              id         INT          AUTO_INCREMENT PRIMARY KEY,
-                                              user_id    INT          NOT NULL,
-                                              token      VARCHAR(512) NOT NULL UNIQUE,
-    expires_at DATETIME     NOT NULL,
-    created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
-    );
-
-CREATE INDEX idx_refresh_expires ON refresh_tokens (expires_at);
 
 CREATE TABLE IF NOT EXISTS feedback (
                                         id         INT          AUTO_INCREMENT PRIMARY KEY,

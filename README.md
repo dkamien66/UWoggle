@@ -25,86 +25,96 @@ Our main customer is someone from the CS506 instructional staff.
 
 #### Technology Stack
 
-![alt text](./techStack.jpeg)
+![local machine tech stack](./localTechStack.jpeg)
+![remote virtual machine tech stack](./remoteVMTechStack.png)
 
 #### Database
 
 ```mermaid
----
-title: User Database ERD
----
 erDiagram
-    User {
-        int user_id PK
-        string username
-        string password
-        string email
-        int high_score
-        int number_of_games_played
+
+    USERS {
+        INT user_id PK
+        VARCHAR username UK
+        VARCHAR email UK
+        VARCHAR password_hash
+        INT high_score
+        INT number_of_games_played
+        BOOLEAN is_verified
+        BOOLEAN is_online
+        DATETIME created_at
+        DATETIME updated_at
     }
 
-    Friends {
-        int friendship_id PK
-        int user1_id FK
-        int user2_id FK
+    FRIEND_GAME_INVITES {
+        INT id PK
+        INT host_user_id FK
+        INT invitee_user_id FK
+        BIGINT game_id UK
+        VARCHAR join_code
+        ENUM status
+        DATETIME created_at
     }
-```
 
-#### Class Diagram
+    EMAIL_VERIFICATIONS {
+        INT id PK
+        INT user_id FK
+        VARCHAR token UK
+        DATETIME expires_at
+    }
 
-#### Flowchart
+    FRIENDS {
+        INT id PK
+        INT requester_id FK
+        INT addressee_id FK
+        ENUM status
+        DATETIME created_at
+        DATETIME responded_at
+    }
 
-```mermaid
----
-title: Basic Game Selection Flowchart
----
-flowchart TD
-    A[Start] -->B{Play}
-    B -->D[Singleplayer]
-    B -->E[Multiplayer]
-    B -->F[Player vs. Computer]
-    D --> G[End]
-    E --> G[End]
-    F --> G[End]
-    G --> B
-```
+    GAMES {
+        INT id PK
+        VARCHAR mode
+        VARCHAR status
+        INT timer_seconds
+        VARCHAR join_code UK
+        VARCHAR host_name
+        VARCHAR guest_name
+        VARCHAR board_layout
+        INT max_score
+        INT host_score
+        INT guest_score
+        TEXT host_found_words
+        TEXT guest_found_words
+        BOOLEAN host_submitted
+        BOOLEAN guest_submitted
+        VARCHAR winner_slot
+        BOOLEAN completed
+        DATETIME created_at
+        DATETIME started_at
+        DATETIME completed_at
+    }
 
-#### Behavior
+    FEEDBACK {
+        INT id PK
+        INT user_id FK
+        VARCHAR category
+        TEXT message
+        VARCHAR contact
+        DATETIME created_at
+    }
 
-#### Sequence Diagram
+    USERS ||--o{ EMAIL_VERIFICATIONS : verifies
 
-```mermaid
-sequenceDiagram
+    USERS ||--o{ FRIEND_GAME_INVITES : hosts
+    USERS ||--o{ FRIEND_GAME_INVITES : invited
 
-participant ReactFrontend
-participant DjangoBackend
-participant MySQLDatabase
-participant JavaApp
-participant Dictionary
+    USERS ||--o{ FRIENDS : requester
+    USERS ||--o{ FRIENDS : addressee
 
-ReactFrontend ->> DjangoBackend: HTTP Request (e.g., GET /api/data)
-activate DjangoBackend
+    USERS ||--o{ FEEDBACK : submits
 
-DjangoBackend ->> MySQLDatabase: Query (e.g., SELECT * FROM data_table)
-activate MySQLDatabase
-
-DjangoBackend ->> JavaApp:Game Request
-activate JavaApp
-
-JavaApp ->> Dictionary:Look Up
-activate Dictionary
-
-Dictionary ->> JavaApp:Validate
-deactivate Dictionary
-
-JavaApp ->> DjangoBackend:Return Game
-deactivate JavaApp
-
-MySQLDatabase -->> DjangoBackend: Result Set
-deactivate MySQLDatabase
-
-DjangoBackend -->> ReactFrontend: JSON Response
-deactivate DjangoBackend
+    GAMES ||--|| FRIEND_GAME_INVITES : invite_for
 ```
 
 ### Standards & Conventions

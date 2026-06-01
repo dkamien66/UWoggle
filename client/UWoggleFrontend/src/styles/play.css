@@ -1,5 +1,6 @@
 .playMain {
   display: flex;
+  flex: 1;
   gap: 24px;
   align-items: flex-start;
   justify-content: center;

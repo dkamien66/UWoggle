@@ -2,12 +2,10 @@ import { useState, useEffect } from "react";
 import "./App.css";
 
 import Home from "./pages/Home";
-import Placeholder from "./pages/Placeholder";
 import SingleUnlimited from "./pages/SingleUnlimited";
 import SingleTimed from "./pages/SingleTimed";
 import EndScreen from "./pages/EndScreen";
 import History from "./pages/History";
-
 import Modal from "./components/ui/Modal";
 import HudButton from "./components/ui/HudButton";
 
@@ -23,6 +21,7 @@ import {
 } from "./services/api";
 import MultiplayerLobby from "./pages/MultiplayerLobby";
 import MultiplayerGame from "./pages/MultiplayerGame";
+import Leaderboard from "./pages/Leaderboard";
 
 const VIEWS = {
   home: { title: null, subtitle: null },
@@ -467,6 +466,10 @@ export default function App() {
             onDeleteRecord={handleDeleteHistoryRecord}
             deletingRecordId={deletingHistoryId}
           />
+        ) : view === "leaderboard" ? (
+          <Leaderboard
+            onBack={() => setView("home")}
+          />
         ) : view === "online" ? (
           <MultiplayerLobby
             onBack={() => setView("home")}
@@ -475,17 +478,11 @@ export default function App() {
             onOpenSignup={() => setSignupOpen(true)}
             user={user}
           />
-        ) : view === "multiplayerGame" ? (
+        ) : (
           <MultiplayerGame
             gameId={multiplayerGameId}
             playerRole={multiplayerRole}
             onBackToHome={() => setView("home")}
-          />
-        ) : (
-          <Placeholder
-            title={current.title}
-            subtitle={current.subtitle}
-            onBack={() => setView("home")}
           />
         )}
       </div>

@@ -53,6 +53,10 @@ export default function Home({
       </div>
 
       <div className="actionsRow animBottom delay3">
+        <HudButton onClick={() => onGo("leaderboard")} ariaLabel="Open leaderboard">
+          Leaderboard
+        </HudButton>
+
         <HudButton onClick={onOpenHistory} ariaLabel="Open history">
           History
         </HudButton>

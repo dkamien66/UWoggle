@@ -18,10 +18,10 @@ SHELL := /bin/bash
 
 # Paths (adjust if your folder layout differs)
 ROOT_DIR     := $(shell pwd)
-DB_DIR       := $(ROOT_DIR)/db
+DB_DIR       := $(ROOT_DIR)/docker
 BACKEND_DIR  := $(ROOT_DIR)/backend
 GAME_DIR     := $(ROOT_DIR)/game-service
-FRONTEND_DIR := $(ROOT_DIR)/frontend/UWoggleFrontend
+FRONTEND_DIR := $(ROOT_DIR)/client/UWoggleFrontend
 
 # How long to wait for MySQL to be ready before starting the backend
 DB_WAIT_SECS := 20
