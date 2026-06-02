@@ -1,5 +1,7 @@
 ## UWoggle
 
+[Presentation + Demo Video](https://docs.google.com/presentation/d/1z6keStBv3SweIEPh1vzV_1w6kM4dRhJp/edit?usp=sharing&ouid=102374492817877928145&rtpof=true&sd=true)
+
 ### Project Abstract
 
 <!--A one paragraph summary of what the software will do.-->
