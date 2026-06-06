@@ -222,3 +222,7 @@ export function getGameWebSocketUrl(gameId) {
 export async function getLeaderboardByHighScore() {
   return request("/leaderboard/by_high_score");
 }
+
+export async function getLeaderboardByGamesPlayed() {
+  return request("/leaderboard/by_games_played");
+}
