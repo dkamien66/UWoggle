@@ -27,6 +27,7 @@ def create_app():
     from routes.room_routes import room_bp
     from routes.game_history_routes import game_history_bp
     from routes.game_invite_routes import game_invites_bp
+    from routes.leaderboard_routes import leaderboard_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(board_bp)
@@ -35,6 +36,7 @@ def create_app():
     app.register_blueprint(room_bp)
     app.register_blueprint(game_history_bp)
     app.register_blueprint(game_invites_bp)
+    app.register_blueprint(leaderboard_bp)
 
     # --- Create database tables if they don't exist ---
     with app.app_context():
@@ -50,4 +52,4 @@ def create_app():
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True)
+    app.run(debug=True,port=5000)

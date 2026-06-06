@@ -27,6 +27,10 @@ async function gameServiceRequest(path, options = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
+// ---------------------------------------------------------------------------
+// User
+// ---------------------------------------------------------------------------
+
 export async function login(email, password) {
   return request("/login", {
     method: "POST",
@@ -65,6 +69,10 @@ export async function getCurrentUser() {
   return request("/me");
 }
 
+// ---------------------------------------------------------------------------
+// Game History
+// ---------------------------------------------------------------------------
+
 export async function saveGameHistory(payload) {
   return request("/games/history", {
     method: "POST",
@@ -81,6 +89,10 @@ export async function deleteGameHistory(recordId) {
     method: "DELETE",
   });
 }
+
+// ---------------------------------------------------------------------------
+// Friend Request
+// ---------------------------------------------------------------------------
 
 export async function fetchFriends(userId) {
   return request(`/friends/${userId}`, { method: "GET" });
@@ -110,6 +122,10 @@ export async function removeFriend(friendId) {
     body: JSON.stringify({ friend_id: friendId }),
   });
 }
+
+// ---------------------------------------------------------------------------
+// Game Invite
+// ---------------------------------------------------------------------------
 
 export async function createGameInvite(inviteeUserId, gameId, joinCode) {
   return request("/game-invites", {
@@ -198,4 +214,11 @@ export function getGameWebSocketUrl(gameId) {
       : window.location.host;
 
   return `${protocol}//${host}/ws/games?gameId=${encodeURIComponent(gameId)}`;
+}
+
+// ---------------------------------------------------------------------------
+// Leaderboard
+// ---------------------------------------------------------------------------
+export async function getLeaderboardByHighScore() {
+  return request("/leaderboard/by_high_score");
 }

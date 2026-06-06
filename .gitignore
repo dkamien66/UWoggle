@@ -17,3 +17,6 @@ venv/
 .env
 .env.local
 .env.*
+
+# VSCode
+.vscode
